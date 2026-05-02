@@ -16,14 +16,18 @@
         android:title="Copy ID to the clipboard"
         android:checkable="true"
         app:showAsAction="never"/>
-    <item
-        android:id="@+id/action_put_ids_to_clipboard"
-        android:title="Copy all the previously detected IDs to the clipboard"
-        app:showAsAction="never"/>
-    <item
-        android:id="@+id/action_clear_log"
-        android:title="Clear log"
-        app:showAsAction="never"/>
+    <group android:id="@+id/group_id_log">
+        <item
+            android:id="@+id/action_put_ids_to_clipboard"
+            android:title="Copy previously detected IDs to the clipboard"
+            app:showAsAction="never"/>
+    </group>
+    <group android:id="@+id/group_log">
+        <item
+            android:id="@+id/action_clear_log"
+            android:title="Clear log"
+            app:showAsAction="never"/>
+    </group>
     <item
         android:id="@+id/action_about"
         android:title="About"

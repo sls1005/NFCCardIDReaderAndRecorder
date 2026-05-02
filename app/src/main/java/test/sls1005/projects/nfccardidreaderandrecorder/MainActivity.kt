@@ -96,6 +96,23 @@ class MainActivity : AppCompatActivity() {
         return true
     }
 
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        return if (super.onPrepareOptionsMenu(menu)) {
+            val idLogNotEmpty = synchronized(loggedIds) { loggedIds.isNotEmpty() }
+            val logNotEmpty = synchronized(logMsgs) { logMsgs.isNotEmpty() }
+            arrayOf(
+                Pair(R.id.group_id_log, idLogNotEmpty),
+                Pair(R.id.group_log, logNotEmpty)
+            ).forEach {
+                val (id, state) = it
+                menu.setGroupVisible(id, state)
+            }
+            (true)
+        } else {
+            (false)
+        }
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.action_enable_disable_verbose_log -> {
@@ -115,17 +132,24 @@ class MainActivity : AppCompatActivity() {
             }
             R.id.action_put_ids_to_clipboard -> {
                 lifecycleScope.launch(Dispatchers.Default) {
+                    var empty = false
+                    var d = ""
                     val useDecimalId = useDecimalIdAtomic.get()
-                    copyToClipboard(
-                        buildString {
-                            synchronized(loggedIds) {
+                    synchronized(loggedIds) {
+                        if (loggedIds.isEmpty()) {
+                            empty = true
+                        } else {
+                            d = buildString {
                                 loggedIds.forEach { id ->
                                     append(if (useDecimalId) { idToDecStr(id) } else { idToHexStr(id) })
                                     append('\n')
                                 }
                             }
                         }
-                    )
+                    }
+                    if (!empty) {
+                        copyToClipboard(d)
+                    }
                 }
                 (true)
             }
