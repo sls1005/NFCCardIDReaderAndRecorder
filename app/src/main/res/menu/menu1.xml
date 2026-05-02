@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_enable_disable_verbose_log"
+        android:title="Verbose log"
+        android:checkable="true"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/action_enable_disable_decimal_id"
+        android:title="Display ID in decimal format"
+        android:checkable="true"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/action_enable_disable_copy_to_clipboard"
+        android:title="Copy ID to the clipboard"
+        android:checkable="true"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/action_put_ids_to_clipboard"
+        android:title="Copy all the previously detected IDs to the clipboard"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/action_clear_log"
+        android:title="Clear log"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/action_about"
+        android:title="About"
+        app:showAsAction="never"/>
+</menu>
